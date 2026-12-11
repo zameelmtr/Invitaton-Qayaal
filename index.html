@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qayaal – House Warming</title>
+<meta name="description" content="Zameel Kariyath & Jasmina Zameel invite you to the house warming of Qayaal, Thursday 31 December 2026, 6–10 PM, Naravoor Road, Kuthuparamba.">
+<meta property="og:title" content="House Warming · Qayaal">
+<meta property="og:description" content="Thursday, 31 December 2026 · 6:00–10:00 PM · Naravoor Road, Kuthuparamba">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qayaal.vercel.app/">
+<meta property="og:image" content="https://qayaal.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf4e8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#faf4e8;--card:#fdf9f1;--gold:#b08a3e;--gold2:#d4b26a;--ink:#2f3a2c;--sage:#6f8467;--soft:#5d5a4f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+.caps{font-family:Cinzel,serif;letter-spacing:.14em;text-transform:uppercase}
+.script{font-family:"Great Vibes",cursive;color:var(--gold);font-weight:400;line-height:1}
+.ar{font-family:Amiri,serif;direction:rtl}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--gold);margin:22px auto}
+.rule::before,.rule::after{content:"";height:1px;width:min(110px,28vw);background:var(--gold2)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border:1px solid var(--gold);border-radius:999px;color:var(--ink);text-decoration:none;font-family:Cinzel,serif;font-size:14px;letter-spacing:.1em;background:var(--card);transition:background .3s,color .3s}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:#fff;outline:none}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<style>
+#mus{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);display:none;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(90,70,30,.2)}
+#mus.show{display:grid}
+#mus:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#mus svg{width:22px;height:22px}
+#mus.on svg{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#mus .off{display:none}#mus:not(.on) .off{display:block}
+</style>
+<audio id="aud" src="music.mp3" loop preload="auto"></audio>
+<button id="mus" aria-label="Play or pause music">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+  <svg class="off" viewBox="0 0 24 24" style="position:absolute" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16"/></svg>
+</button>
+
+<!-- Door intro -->
+<style>
+#gate{position:fixed;inset:0;z-index:50;display:flex;perspective:1600px;background:#efe5d2;cursor:pointer}
+.door{flex:1;position:relative;background:linear-gradient(180deg,#fbf6ec,#f1e7d4);transition:transform 2.2s cubic-bezier(.7,0,.25,1),opacity 2.2s;box-shadow:inset 0 0 0 10px #f6efe0,inset 0 0 0 11px var(--gold2)}
+.door.l{transform-origin:left center;border-right:1px solid var(--gold2)}
+.door.r{transform-origin:right center;border-left:1px solid var(--gold2)}
+.door::before{content:"";position:absolute;inset:12% 16% 10%;border:1.5px solid var(--gold);border-radius:999px 999px 6px 6px}
+.door::after{content:"";position:absolute;top:52%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1d796,#9c7633)}
+.door.l::after{right:7%}.door.r::after{left:7%}
+#gate .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;transition:opacity .6s;pointer-events:none}
+.seal .ring{width:128px;height:128px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e6c983,#a9823a 70%);box-shadow:0 8px 24px rgba(120,90,30,.35),inset 0 0 0 6px rgba(255,255,255,.25)}
+.seal .ring span{font-size:74px;color:#fff8e6;padding-top:10px}
+.seal p{font-size:15px;color:var(--gold);animation:pulse 2.4s ease-in-out infinite}
+.seal small{display:block;margin-top:10px;font-size:16px;color:var(--soft);font-style:italic}
+@keyframes pulse{50%{opacity:.35}}
+#gate.open .l{transform:rotateY(-105deg)}
+#gate.open .r{transform:rotateY(105deg)}
+#gate.open .seal{opacity:0}
+#gate.gone{display:none}
+</style>
+<div id="gate" role="button" tabindex="0" aria-label="Tap to open the doors">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="seal">
+    <div class="ring"><span class="script">Q</span></div>
+    <p class="caps">Tap to open the doors</p>
+    <small>You are invited</small>
+  </div>
+</div>
+
+<!-- Hero -->
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:56px 16px 40px;overflow:hidden}
+.leaf{position:absolute;pointer-events:none;z-index:0}
+.leaf.tr{top:0;right:0;width:min(340px,48vw);animation:sway 9s ease-in-out infinite;transform-origin:top right}
+.leaf.bl{bottom:0;left:0;width:min(400px,58vw);animation:sway 11s ease-in-out infinite reverse;transform-origin:bottom left}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+.arch{position:relative;z-index:1;width:min(560px,100%);text-align:center;padding:72px 22px 48px;border:1.5px solid var(--gold2);border-radius:280px 280px 18px 18px;background:rgba(253,249,241,.72);backdrop-filter:blur(2px)}
+.arch .bism{width:min(250px,64%);display:block;margin:0 auto 12px}
+.arch .lead{font-size:22px}
+.arch .t1{font-size:13px;color:var(--soft)}
+.arch .t2{font-size:clamp(20px,5vw,26px);font-weight:600;margin:6px 0}
+.arch .t3{font-size:13px;color:var(--soft)}
+.arch h1{font-size:clamp(78px,20vw,124px);margin:18px 0 0;text-shadow:0 1px 0 #fff}
+.arch .names{font-size:clamp(23px,5.4vw,30px);font-weight:600;margin-top:16px;line-height:1.25}
+.arch .fam{font-size:20px;font-style:italic;color:var(--soft)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:28px auto 0;max-width:380px}
+.cd div{border:1px solid var(--gold2);border-radius:12px;padding:10px 4px;background:var(--card)}
+.cd b{display:block;font-family:Cinzel,serif;font-size:clamp(22px,6vw,30px);font-weight:600;color:var(--gold);line-height:1.1}
+.cd span{font-size:11px;font-family:Cinzel,serif;letter-spacing:.1em;color:var(--soft)}
+.scroll{margin-top:30px;font-size:12px;color:var(--gold);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+</style>
+<header class="hero">
+  <img class="leaf tr" src="tr.webp" alt="">
+  <img class="leaf bl" src="bl.webp" alt="">
+  <div class="arch rv">
+    <img class="bism" src="bism.webp" alt="Bismillah ir-Rahman ir-Rahim">
+    <p class="lead">In the name of Allah</p>
+    <div class="rule">✦</div>
+    <p class="caps t1">With hearts full of gratitude,</p>
+    <p class="caps t2">We cordially invite you</p>
+    <p class="caps t3">to the house warming ceremony of our new home</p>
+    <h1 class="script">Qayaal</h1>
+    <p class="names">Zameel Kariyath &amp; Jasmina Zameel</p>
+    <p class="fam">with Family</p>
+    <div class="cd" aria-label="Countdown to the ceremony">
+      <div><b id="d">–</b><span>Days</span></div>
+      <div><b id="h">–</b><span>Hours</span></div>
+      <div><b id="m">–</b><span>Mins</span></div>
+      <div><b id="s">–</b><span>Secs</span></div>
+    </div>
+    <p class="caps scroll">Scroll ↓</p>
+  </div>
+</header>
+
+<!-- Welcome + verse -->
+<style>
+.band{padding:84px 20px;text-align:center}
+.band .in{max-width:620px;margin:0 auto}
+.band h2{font-size:clamp(54px,13vw,76px)}
+.band .ar{font-size:clamp(28px,7vw,38px);color:var(--gold);line-height:1.6}
+.band .tr{font-style:italic;color:var(--soft);font-size:19px}
+.band p.msg{font-size:21px;margin-top:18px}
+.green{background:#55684f;color:#f8f1e1}
+.green .ar{color:#ecd59c}.green .tr{color:#e6dcc5}.green .rule{color:#ecd59c}.green .rule::before,.green .rule::after{background:#cdb77d}
+.hosts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.hosts div{padding:22px 10px;border:1px solid var(--gold2);border-radius:120px 120px 14px 14px;background:var(--card)}
+.hosts .script{font-size:clamp(34px,9vw,46px)}
+.hosts small{display:block;font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--soft);margin-top:6px}
+@media(max-width:420px){.hosts{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="in rv">
+    <p class="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p>
+    <p class="tr">Assalamu Alaikum wa Rahmatullahi wa Barakatuhu</p>
+    <div class="rule">✦</div>
+    <p class="msg">By the grace and mercy of Allah, we have been blessed with a new home. We warmly invite our family and friends to join us, share in our happiness and make duʿa for barakah in our home.</p>
+    <div class="hosts">
+      <div><p class="script">Zameel</p><small>Kariyath</small></div>
+      <div><p class="script">Jasmina</p><small>Zameel</small></div>
+    </div>
+    <p class="fam" style="margin-top:16px;font-style:italic;color:var(--soft)">and family</p>
+  </div>
+</section>
+
+<section class="band green">
+  <div class="in rv">
+    <p class="ar">وَٱللَّهُ جَعَلَ لَكُم مِّنۢ بُيُوتِكُمْ سَكَنًا</p>
+    <div class="rule">✦</div>
+    <p class="tr" style="font-size:22px">“And Allah has made for you from your homes a place of rest.”</p>
+    <p class="caps" style="font-size:12px;margin-top:12px;color:#ecd59c">Surah An-Nahl 16:80 · Sahih International</p>
+  </div>
+</section>
+
+<!-- New home + details -->
+<style>
+.home img{width:min(300px,76%);display:block;margin:0 auto 8px}
+.home h2{margin-top:4px}
+.loc{font-size:20px;color:var(--soft)}
+.det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:40px auto 34px;max-width:640px;border-block:1px solid var(--gold2)}
+.det div{padding:22px 8px}
+.det div+div{border-inline-start:1px solid var(--gold2)}
+.det svg{width:34px;height:34px;color:var(--gold);margin-bottom:6px}
+.det b{display:block;font-size:22px;font-weight:600}
+.det span{font-size:17px;color:var(--soft)}
+@media(max-width:520px){.det{grid-template-columns:1fr}.det div+div{border-inline-start:0;border-top:1px solid var(--gold2)}}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+</style>
+<section class="band home">
+  <div class="in rv">
+    <p class="caps" style="font-size:13px;color:var(--soft)">Presenting our new home</p>
+    <img src="house.webp" alt="Illustration of the new house">
+    <h2 class="script">Qayaal</h2>
+    <p class="loc">Naravoor Road, Kuthuparamba</p>
+    <div class="det">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <b>Thursday</b><span>31 December 2026</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <b>6:00 PM</b><span>to 10:00 PM</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3a9 9 0 1 0 6 15.5A8 8 0 0 1 15 3z"/><path d="M18 5l.6 1.4 1.4.6-1.4.6L18 9l-.6-1.4L16 7l1.4-.6z"/></svg>
+        <b>Rajab 22</b><span>1448 AH</span>
+      </div>
+    </div>
+    <div class="acts">
+      <a class="btn" href="https://maps.app.goo.gl/oJm9YyQqpt9dZ7cw9" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Open in Google Maps</a>
+      <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=House%20Warming%20%E2%80%93%20Qayaal&amp;dates=20261231T123000Z/20261231T163000Z&amp;details=Map%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FoJm9YyQqpt9dZ7cw9%0AHosted%20by%20Zameel%20Kariyath%20%26%20Jasmina%20Zameel%20with%20Family&amp;location=Qayaal%2C%20Naravoor%20Road%2C%20Kuthuparamba" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M12 13v5M9.5 15.5h5"/></svg>
+        Add to calendar</a>
+    </div>
+  </div>
+</section>
+
+<!-- Card + footer -->
+<style>
+.cardsec{background:#f3ead8}
+.cardsec img{width:min(420px,100%);border-radius:10px;box-shadow:0 18px 40px rgba(90,70,30,.18);margin-top:26px}
+footer{position:relative;padding:90px 20px 70px;text-align:center;overflow:hidden}
+footer .q{font-size:24px;font-style:italic;max-width:440px;margin:0 auto}
+footer .script{font-size:44px;margin-top:22px}
+footer small{display:block;margin-top:34px;font-size:14px;color:var(--soft)}
+footer .leaf.tr{width:min(240px,40vw)}
+</style>
+<section class="band cardsec">
+  <div class="in rv">
+    <p class="caps" style="font-size:13px;color:var(--soft)">The invitation card</p>
+    <p class="msg" style="margin-top:8px">Press and hold the card to save it to your phone.</p>
+    <img src="card.jpg" alt="Printed housewarming invitation card for Qayaal">
+  </div>
+</section>
+
+<footer>
+  <img class="leaf tr" src="tr.webp" alt="">
+  <div class="rv">
+    <div class="rule">✦</div>
+    <p class="q">Your presence will make our joy more complete.</p>
+    <p class="script">Zameel &amp; Jasmina</p>
+    <p style="color:var(--soft);font-style:italic">with Family</p>
+    <small>Qayaal · Kuthuparamba · 2026</small>
+  </div>
+</footer>
+
+<script>
+{
+  const gate=document.getElementById('gate');
+  const aud=document.getElementById('aud'),mus=document.getElementById('mus');
+  aud.volume=.6;
+  const play=()=>{const r=aud.play();if(r&&r.then)r.then(()=>mus.classList.add('on')).catch(()=>mus.classList.remove('on'));};
+  mus.addEventListener('click',()=>{if(aud.paused)play();else{aud.pause();mus.classList.remove('on')}});
+  const open=()=>{
+    if(gate.classList.contains('open'))return;
+    gate.classList.add('open');
+    play();
+    mus.classList.add('show');
+    document.body.style.overflow='';
+    setTimeout(()=>{gate.style.transition='opacity .8s';gate.style.opacity='0'},1500);
+    setTimeout(()=>gate.classList.add('gone'),2300);
+  };
+  document.body.style.overflow='hidden';
+  gate.addEventListener('click',open);
+  gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  const target=Date.parse('2026-12-31T18:00:00+05:30');
+  const pad=n=>String(n).padStart(2,'0');
+  const ids=['d','h','m','s'].map(i=>document.getElementById(i));
+  const tick=()=>{
+    let t=Math.max(0,Math.floor((target-Date.now())/1000));
+    const v=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),t%60];
+    ids.forEach((el,i)=>el.textContent=i?pad(v[i]):v[i]);
+  };
+  tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
