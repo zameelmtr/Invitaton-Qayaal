@@ -8,8 +8,8 @@
 <meta property="og:title" content="House Warming · Qayaal">
 <meta property="og:description" content="Thursday, 31 December 2026 · 6:00–10:00 PM · Naravoor Road, Kuthuparamba">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://qayaal.vercel.app/">
-<meta property="og:image" content="https://qayaal.vercel.app/og-image.jpg">
+<meta property="og:url" content="https://qayaal-invite.vercel.app/">
+<meta property="og:image" content="https://qayaal-invite.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,32 +54,70 @@ h1,h2,h3,p{margin:0}
   <svg class="off" viewBox="0 0 24 24" style="position:absolute" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16"/></svg>
 </button>
 
-<!-- Door intro -->
+<!-- Opening screen: set data-s to "glass", "envelope" or "doors" -->
 <style>
-#gate{position:fixed;inset:0;z-index:50;display:flex;perspective:1600px;background:#efe5d2;cursor:pointer}
-.door{flex:1;position:relative;background:linear-gradient(180deg,#fbf6ec,#f1e7d4);transition:transform 2.2s cubic-bezier(.7,0,.25,1),opacity 2.2s;box-shadow:inset 0 0 0 10px #f6efe0,inset 0 0 0 11px var(--gold2)}
-.door.l{transform-origin:left center;border-right:1px solid var(--gold2)}
-.door.r{transform-origin:right center;border-left:1px solid var(--gold2)}
+#gate{position:fixed;inset:0;z-index:50;cursor:pointer;transition:opacity .9s ease,transform .9s ease}
+#gate>div{display:none}
+#gate[data-s=doors]{background:#efe5d2}
+#gate[data-s=doors] .g-doors,#gate[data-s=glass] .g-glass{display:flex;position:absolute;inset:0;perspective:1600px}
+#gate[data-s=envelope]{background:radial-gradient(circle at 50% 40%,#fbf6ec,#eadcc2)}
+#gate[data-s=envelope] .g-env{display:grid;place-items:center;align-content:center;gap:34px;position:absolute;inset:0;padding:20px}
+#gate.gone{display:none}
+#gate.fade{opacity:0;transform:scale(1.06);pointer-events:none}
+.hint{font-family:Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;font-size:14px;font-weight:600;color:#8a6424;text-align:center;text-shadow:0 0 10px #fff,0 0 4px #fff;animation:pulse 2.4s ease-in-out infinite}
+.hint small{display:block;margin-top:8px;font:italic 17px "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;color:#4d4a40}
+@keyframes pulse{50%{opacity:.55}}
+.wax{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e9cd8a,#a47c35 70%);box-shadow:0 6px 18px rgba(110,80,25,.35),inset 0 0 0 5px rgba(255,255,255,.22);font:56px/1 "Great Vibes",cursive;color:#fff8e6;padding-top:8px}
+/* classic doors */
+.door{flex:1;position:relative;background:linear-gradient(180deg,#fbf6ec,#f1e7d4);transition:transform 2.2s cubic-bezier(.7,0,.25,1);box-shadow:inset 0 0 0 10px #f6efe0,inset 0 0 0 11px var(--gold2)}
+.door.l{transform-origin:left center}.door.r{transform-origin:right center}
 .door::before{content:"";position:absolute;inset:12% 16% 10%;border:1.5px solid var(--gold);border-radius:999px 999px 6px 6px}
 .door::after{content:"";position:absolute;top:52%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1d796,#9c7633)}
 .door.l::after{right:7%}.door.r::after{left:7%}
-#gate .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;transition:opacity .6s;pointer-events:none}
-.seal .ring{width:128px;height:128px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e6c983,#a9823a 70%);box-shadow:0 8px 24px rgba(120,90,30,.35),inset 0 0 0 6px rgba(255,255,255,.25)}
-.seal .ring span{font-size:74px;color:#fff8e6;padding-top:10px}
-.seal p{font-size:15px;color:var(--gold);animation:pulse 2.4s ease-in-out infinite}
-.seal small{display:block;margin-top:10px;font-size:16px;color:var(--soft);font-style:italic}
-@keyframes pulse{50%{opacity:.35}}
-#gate.open .l{transform:rotateY(-105deg)}
-#gate.open .r{transform:rotateY(105deg)}
-#gate.open .seal{opacity:0}
-#gate.gone{display:none}
+.open .door.l{transform:rotateY(-105deg)}.open .door.r{transform:rotateY(105deg)}
+/* glass doors */
+.pane{flex:1;position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(255,255,255,.62),rgba(250,244,232,.3) 45%,rgba(255,255,255,.55));-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border:9px solid #c4a15a;box-shadow:inset 0 0 0 2px #e8d29b,inset 0 0 40px rgba(255,255,255,.6);transition:transform 1.9s cubic-bezier(.75,0,.2,1)}
+.pane::before{content:"";position:absolute;inset:9% 14% 7%;border:1.5px solid rgba(176,138,62,.55);border-radius:999px 999px 4px 4px;box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+.pane::after{content:"";position:absolute;top:calc(50% - 80px);width:9px;height:160px;border-radius:5px;background:linear-gradient(90deg,#9c7633,#f1d796,#9c7633);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.pane.l::after{right:14px}.pane.r::after{left:14px}
+.pane i{position:absolute;top:-20%;bottom:-20%;left:0;width:70%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.08) 25%,rgba(255,255,255,.55) 45%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.55) 55%,rgba(255,255,255,.08) 75%,rgba(255,255,255,0) 100%);transform:translate3d(-110%,0,0) skewX(-18deg);will-change:transform;backface-visibility:hidden;animation:shine 6s cubic-bezier(.45,.05,.55,.95) infinite}
+.pane.r i{animation-delay:.6s}
+@keyframes shine{0%,20%{transform:translate3d(-110%,0,0) skewX(-18deg)}80%,100%{transform:translate3d(170%,0,0) skewX(-18deg)}}
+.open .pane.l{transform:translateX(-102%)}.open .pane.r{transform:translateX(102%)}
+.g-doors .mid,.g-glass .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:22px;transition:opacity .5s;pointer-events:none;width:max-content;max-width:90vw}
+.open .mid{opacity:0}
+/* envelope */
+.env{position:relative;width:min(84vw,420px);aspect-ratio:3/2;perspective:1400px;margin-top:70px}
+.env .back{position:absolute;inset:0;background:#e3d3b4;border-radius:8px;box-shadow:0 22px 50px rgba(90,65,25,.25)}
+.env .letter{position:absolute;left:6%;right:6%;top:5%;height:90%;z-index:2;border-radius:4px;background:#fdf9f1 url(card.jpg) center 8%/cover;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform 1.1s cubic-bezier(.3,.8,.3,1) .75s}
+.env .pocket,.env .flap{position:absolute;left:0;right:0}
+.env .pocket{inset:0;z-index:3}
+.env .flap{top:0;height:60%;z-index:4;transform-origin:top center;transition:transform .8s ease-in-out,z-index 0s .4s}
+.env svg{display:block;width:100%;height:100%;overflow:visible}
+.env .wax{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);z-index:5;width:78px;height:78px;font-size:46px;transition:opacity .4s,transform .4s}
+.open .env .flap{transform:rotateX(180deg);z-index:1}
+.open .env .wax{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.open .env .letter{transform:translateY(-58%)}
+.open .g-env .hint{opacity:0;animation:none;transition:opacity .4s}
 </style>
-<div id="gate" role="button" tabindex="0" aria-label="Tap to open the doors">
-  <div class="door l"></div><div class="door r"></div>
-  <div class="seal">
-    <div class="ring"><span class="script">Q</span></div>
-    <p class="caps">Tap to open the doors</p>
-    <small>You are invited</small>
+<div id="gate" data-s="glass" role="button" tabindex="0" aria-label="Tap to open the invitation">
+  <div class="g-glass">
+    <div class="pane l"><i></i></div><div class="pane r"><i></i></div>
+    <div class="mid"><div class="wax">Q</div><p class="hint">Tap to open the doors<small>You are invited</small></p></div>
+  </div>
+  <div class="g-env">
+    <div class="env">
+      <div class="back"></div>
+      <div class="letter"></div>
+      <div class="pocket"><svg viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 8Q0 0 8 0L150 112L292 0Q300 0 300 8V192Q300 200 292 200H8Q0 200 0 192Z" fill="#f3e8d3"/><path d="M0 200L150 104L300 200" fill="none" stroke="#c9a85f" stroke-width="1.2"/><path d="M2 2L150 112L298 2" fill="none" stroke="#c9a85f" stroke-width="1.2" vector-effect="non-scaling-stroke"/><rect x="1" y="1" width="298" height="198" rx="7" fill="none" stroke="#c9a85f" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg></div>
+      <div class="flap"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 8Q0 0 8 0H292Q300 0 300 8L156 116Q150 120 144 116Z" fill="#ecdfc4" stroke="#c9a85f" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg></div>
+      <div class="wax">Q</div>
+    </div>
+    <p class="hint">Tap to open your invitation<small>You are invited</small></p>
+  </div>
+  <div class="g-doors">
+    <div class="door l"></div><div class="door r"></div>
+    <div class="mid"><div class="wax">Q</div><p class="hint">Tap to open the doors<small>You are invited</small></p></div>
   </div>
 </div>
 
@@ -242,6 +280,15 @@ footer .leaf.tr{width:min(240px,40vw)}
   </div>
 </footer>
 
+<!-- Glitter -->
+<style>
+#glit{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+footer .script{background:linear-gradient(100deg,#a67c2e 0%,#c99a45 35%,#fff1c4 50%,#c99a45 65%,#a67c2e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:gleam 5s ease-in-out infinite}
+@keyframes gleam{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){#glit{display:none}}
+</style>
+<canvas id="glit" aria-hidden="true"></canvas>
+
 <script>
 {
   const gate=document.getElementById('gate');
@@ -249,15 +296,21 @@ footer .leaf.tr{width:min(240px,40vw)}
   aud.volume=.6;
   const play=()=>{const r=aud.play();if(r&&r.then)r.then(()=>mus.classList.add('on')).catch(()=>mus.classList.remove('on'));};
   mus.addEventListener('click',()=>{if(aud.paused)play();else{aud.pause();mus.classList.remove('on')}});
+  const STYLES=['glass','envelope','doors'];
+  const pick=()=>{const h=location.hash.slice(1);if(STYLES.includes(h))gate.dataset.s=h};
+  const T={glass:[1300,2200],envelope:[2100,3000],doors:[1500,2400]};
+  let timers=[];
   const open=()=>{
     if(gate.classList.contains('open'))return;
     gate.classList.add('open');
     play();
     mus.classList.add('show');
-    document.body.style.overflow='';
-    setTimeout(()=>{gate.style.transition='opacity .8s';gate.style.opacity='0'},1500);
-    setTimeout(()=>gate.classList.add('gone'),2300);
+    const [a,b]=T[gate.dataset.s]||T.glass;
+    timers=[setTimeout(()=>{gate.classList.add('fade');document.body.style.overflow=''},a),setTimeout(()=>gate.classList.add('gone'),b)];
   };
+  const reset=()=>{timers.forEach(clearTimeout);gate.className='';pick();document.body.style.overflow='hidden';scrollTo(0,0)};
+  pick();
+  addEventListener('hashchange',reset);
   document.body.style.overflow='hidden';
   gate.addEventListener('click',open);
   gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
@@ -274,6 +327,39 @@ footer .leaf.tr{width:min(240px,40vw)}
     ids.forEach((el,i)=>el.textContent=i?pad(v[i]):v[i]);
   };
   tick();setInterval(tick,1000);
+  /* glitter */
+  const cv=document.getElementById('glit'),cx=cv.getContext('2d');
+  let W,H,dpr,P=[];
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+  const N=()=>Math.round(Math.min(60,W*H/9000));
+  const mk=y=>({x:Math.random()*W,y:y??Math.random()*H,r:1+Math.random()*2,vy:-(.08+Math.random()*.22),vx:(Math.random()-.5)*.12,ph:Math.random()*6.28,sp:.015+Math.random()*.03,star:Math.random()<.35});
+  size();P=Array.from({length:N()},()=>mk());
+  addEventListener('resize',()=>{size();while(P.length<N())P.push(mk());P.length=N()});
+  const draw=()=>{
+    cx.clearRect(0,0,W,H);
+    for(const q of P){
+      q.x+=q.vx;q.y+=q.vy;q.ph+=q.sp;
+      if(q.y<-10){Object.assign(q,mk(H+10))}
+      const a=Math.min(1,Math.max(0,Math.sin(q.ph))*1.1);
+      if(a<.02)continue;
+      cx.globalAlpha=a;
+      if(q.star){
+        const L=q.r*4;cx.strokeStyle='#c99a3c';cx.lineWidth=1;
+        cx.beginPath();cx.moveTo(q.x-L,q.y);cx.lineTo(q.x+L,q.y);cx.moveTo(q.x,q.y-L);cx.lineTo(q.x,q.y+L);cx.stroke();
+        cx.fillStyle='#fff6d8';cx.beginPath();cx.arc(q.x,q.y,q.r*.7,0,6.28);cx.fill();
+      }else{
+        const g=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*2.2);
+        g.addColorStop(0,'#fff3cc');g.addColorStop(.4,'#d6a94f');g.addColorStop(1,'rgba(200,160,70,0)');
+        cx.fillStyle=g;cx.beginPath();cx.arc(q.x,q.y,q.r*2.2,0,6.28);cx.fill();
+      }
+    }
+    cx.globalAlpha=1;
+    if(!document.hidden)requestAnimationFrame(draw);
+  };
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    requestAnimationFrame(draw);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(draw)});
+  }
 }
 </script>
 </body>
